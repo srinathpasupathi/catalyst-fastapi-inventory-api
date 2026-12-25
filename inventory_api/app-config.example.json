@@ -1,0 +1,12 @@
+{
+  "command": "python3 -u main.py",
+  "stack": "python_3_13",
+  "build_path": "./build",
+  "memory": 512,
+  "env_variables": {
+    "API_KEYS": "replace-me"
+  },
+  "scripts": {
+    "predeploy": "sh build.sh"
+  }
+}

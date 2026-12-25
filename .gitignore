@@ -1,0 +1,11 @@
+.catalystrc
+.build/
+inventory_api/build/
+*.log
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+# Has your API keys in it
+inventory_api/app-config.json
+REPO.json

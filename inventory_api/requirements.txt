@@ -1,0 +1,22 @@
+# Direct: zcatalyst-sdk, fastapi, uvicorn. The rest are what those three need.
+# build.sh installs with --no-deps, so this list has to stay complete.
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.14.2
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+fastapi==0.166.0
+h11==0.16.0
+idna==3.22
+opentelemetry-api==1.46.2
+pydantic==2.11.10
+pydantic_core==2.33.2
+requests==2.34.2
+starlette==1.11.2
+typing-inspection==0.4.2
+typing_extensions==4.12.2
+urllib3==2.8.1
+uvicorn==0.58.0
+websocket-client==1.9.2
+zcatalyst-sdk==1.6.0

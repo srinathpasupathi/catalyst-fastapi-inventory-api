@@ -169,6 +169,15 @@ SKUs and idempotency keys ignore upper and lower case.
 - One SKU changes many times per second. All its changes go through one sequence.
 - You need lots, serial numbers, costs or several locations.
 
+## Related examples
+
+- [catalyst-csv-import-python](https://github.com/srinathpasupathi/catalyst-csv-import-python): import a large CSV file and resume if time runs out
+- [catalyst-currency-rates](https://github.com/srinathpasupathi/catalyst-currency-rates): convert currencies with daily European Central Bank rates
+- [catalyst-api-keys](https://github.com/srinathpasupathi/catalyst-api-keys): add API keys and rate limits to an API
+- [catalyst-audit-log](https://github.com/srinathpasupathi/catalyst-audit-log): record who did what, and notice later changes
+
+All examples, sorted by what you want to build: [catalyst-examples](https://github.com/srinathpasupathi/catalyst-examples).
+
 ## License
 
 MIT

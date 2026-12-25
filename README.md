@@ -161,13 +161,17 @@ SKUs and idempotency keys ignore upper and lower case.
 - `GET /items` pages by ROWID, which is not always the order in which rows were added. An item that is added while you page can be missed.
 - Two `PATCH` requests to the same item can overwrite each other. For the same field, the last one wins.
 - Anyone with an API key can do everything. There are no roles.
-- AppSail stops a request [after 30 seconds](https://docs.catalyst.zoho.com/en/faq/serverless/appsail-resource-limits/), but the movement may have been saved. Repeat it with the same `Idempotency-Key`.
+- AppSail stops a request [after 30 seconds](https://docs.catalyst.zoho.com/en/faq/serverless/appsail-resource-limits/) by default, but the movement may have been saved. Repeat it with the same `Idempotency-Key`.
 
 ## When not to use this
 
 - You need one change across several items to succeed or fail together, such as a transfer between warehouses. Each movement here is saved alone.
 - One SKU changes many times per second. All its changes go through one sequence.
 - You need lots, serial numbers, costs or several locations.
+
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
 
 ## Related examples
 

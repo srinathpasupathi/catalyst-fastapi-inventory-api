@@ -25,7 +25,7 @@ FastAPI inventory service for Catalyst by Zoho AppSail (managed Python 3.13), wi
 - `execute_query` returns rows as `{"TableName": {...}}`. Int columns come back as strings.
 - AppSail can forward a request body in chunks, without `Content-Length`. `LimitBody` in `api.py` counts bytes for that reason.
 - ROWID order is not insertion order. The newest movement is the one with the highest `seq_no`.
-- A SELECT returns at most 300 rows, without a warning when there are more. Every query here has a LIMIT.
+- A SELECT returns at most 300 rows by default, without a warning when there are more. Every query here has a LIMIT.
 - A duplicate in a unique column gives `CatalystAPIError` with code `DUPLICATE_VALUE` and status 409. The code still reads the row back, because a timeout can also hide a saved row. (SDK 1.6.0 does not send a POST again after a lost reply. It does for GET and DELETE.)
 - There is no transaction here. `sku` in StockItem, and `seq_key` and `request_id` in StockMovement, must be unique columns.
 
@@ -38,3 +38,7 @@ FastAPI inventory service for Catalyst by Zoho AppSail (managed Python 3.13), wi
 - Do not log `str(error)` of an SDK error. Its `value` can hold tokens. Use `describe()`.
 - Do not commit `inventory_api/app-config.json`. It holds the API keys.
 - Keep every package in `requirements.txt`, including indirect ones.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
